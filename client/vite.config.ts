@@ -6,7 +6,11 @@ import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin'
 
 const isDocker = process.env.BUILD_TARGET === 'docker';
 
+// Support subpath deployments via VITE_BASE_PATH env var (e.g., "/koito/")
+const basePath = process.env.VITE_BASE_PATH || '/';
+
 export default defineConfig({
+  base: basePath,
   plugins: [tailwindcss(), reactRouter(), tsconfigPaths(), vanillaExtractPlugin()],
   server: {
     proxy: {

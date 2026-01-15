@@ -1,6 +1,6 @@
 import Rewind from "~/components/rewind/Rewind";
 import type { Route } from "./+types/Home";
-import { imageUrl, type RewindStats } from "api/api";
+import { apiPath, imageUrl, type RewindStats } from "api/api";
 import { useEffect, useState } from "react";
 import type { LoaderFunctionArgs } from "react-router";
 import { useLoaderData } from "react-router";
@@ -34,7 +34,7 @@ export async function clientLoader({ request }: LoaderFunctionArgs) {
   const month =
     parseInt(url.searchParams.get("month") || "0") || getRewindParams().month;
 
-  const res = await fetch(`/apis/web/v1/summary?year=${year}&month=${month}`);
+  const res = await fetch(apiPath(`/apis/web/v1/summary?year=${year}&month=${month}`));
   if (!res.ok) {
     throw new Response("Failed to load summary", { status: 500 });
   }

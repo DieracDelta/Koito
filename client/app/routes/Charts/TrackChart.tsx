@@ -1,7 +1,7 @@
 import TopItemList from "~/components/TopItemList";
 import ChartLayout from "./ChartLayout";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { type Album, type PaginatedResponse } from "api/api";
+import { apiPath, type Album, type PaginatedResponse } from "api/api";
 
 export async function clientLoader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
@@ -9,7 +9,7 @@ export async function clientLoader({ request }: LoaderFunctionArgs) {
   url.searchParams.set("page", page);
 
   const res = await fetch(
-    `/apis/web/v1/top-tracks?${url.searchParams.toString()}`
+    apiPath(`/apis/web/v1/top-tracks?${url.searchParams.toString()}`)
   );
   if (!res.ok) {
     throw new Response("Failed to load top tracks", { status: 500 });

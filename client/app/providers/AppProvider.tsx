@@ -1,4 +1,4 @@
-import { getCfg, type User } from "api/api";
+import { getCfg, apiPath, type User } from "api/api";
 import { createContext, useContext, useEffect, useState } from "react";
 
 interface AppContextType {
@@ -38,7 +38,7 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   useEffect(() => {
-    fetch("/apis/web/v1/user/me")
+    fetch(apiPath("/apis/web/v1/user/me"))
       .then((res) => res.json())
       .then((data) => {
         data.error ? setUser(null) : setUser(data);

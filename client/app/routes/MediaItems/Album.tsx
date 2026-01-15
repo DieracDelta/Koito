@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import TopTracks from "~/components/TopTracks";
-import { mergeAlbums, type Album } from "api/api";
+import { apiPath, mergeAlbums, type Album } from "api/api";
 import LastPlays from "~/components/LastPlays";
 import PeriodSelector from "~/components/PeriodSelector";
 import MediaLayout from "./MediaLayout";
@@ -10,7 +10,7 @@ import { timeListenedString } from "~/utils/utils";
 import InterestGraph from "~/components/InterestGraph";
 
 export async function clientLoader({ params }: LoaderFunctionArgs) {
-  const res = await fetch(`/apis/web/v1/album?id=${params.id}`);
+  const res = await fetch(apiPath(`/apis/web/v1/album?id=${params.id}`));
   if (!res.ok) {
     throw new Response("Failed to load album", { status: 500 });
   }

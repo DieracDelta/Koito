@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { mergeTracks, type Album, type Track } from "api/api";
+import { apiPath, mergeTracks, type Album, type Track } from "api/api";
 import LastPlays from "~/components/LastPlays";
 import PeriodSelector from "~/components/PeriodSelector";
 import MediaLayout from "./MediaLayout";
@@ -9,12 +9,12 @@ import { timeListenedString } from "~/utils/utils";
 import InterestGraph from "~/components/InterestGraph";
 
 export async function clientLoader({ params }: LoaderFunctionArgs) {
-  let res = await fetch(`/apis/web/v1/track?id=${params.id}`);
+  let res = await fetch(apiPath(`/apis/web/v1/track?id=${params.id}`));
   if (!res.ok) {
     throw new Response("Failed to load track", { status: res.status });
   }
   const track: Track = await res.json();
-  res = await fetch(`/apis/web/v1/album?id=${track.album_id}`);
+  res = await fetch(apiPath(`/apis/web/v1/album?id=${track.album_id}`));
   if (!res.ok) {
     throw new Response("Failed to load album for track", {
       status: res.status,

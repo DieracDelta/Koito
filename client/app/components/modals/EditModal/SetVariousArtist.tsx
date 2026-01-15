@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getAlbum } from "api/api";
+import { apiPath, getAlbum } from "api/api";
 import { useEffect, useState } from "react";
 
 interface Props {
@@ -40,7 +40,7 @@ export default function SetVariousArtists({ id }: Props) {
   const updateVA = (val: boolean) => {
     setErr("");
     setSuccess("");
-    fetch(`/apis/web/v1/album?id=${id}&is_various_artists=${val}`, {
+    fetch(apiPath(`/apis/web/v1/album?id=${id}&is_various_artists=${val}`), {
       method: "PATCH",
     }).then((r) => {
       if (r.ok) {

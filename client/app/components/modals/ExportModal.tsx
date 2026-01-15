@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AsyncButton } from "../AsyncButton";
-import { getExport } from "api/api";
+import { apiPath, getExport } from "api/api";
 
 export default function ExportModal() {
   const [loading, setLoading] = useState(false);
@@ -8,7 +8,7 @@ export default function ExportModal() {
 
   const handleExport = () => {
     setLoading(true);
-    fetch(`/apis/web/v1/export`, {
+    fetch(apiPath(`/apis/web/v1/export`), {
       method: "GET",
     })
       .then((res) => {

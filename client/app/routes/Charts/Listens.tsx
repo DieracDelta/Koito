@@ -1,6 +1,6 @@
 import ChartLayout from "./ChartLayout";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { deleteListen, type Listen, type PaginatedResponse } from "api/api";
+import { apiPath, deleteListen, type Listen, type PaginatedResponse } from "api/api";
 import { timeSince } from "~/utils/utils";
 import ArtistLinks from "~/components/ArtistLinks";
 import { useState } from "react";
@@ -12,7 +12,7 @@ export async function clientLoader({ request }: LoaderFunctionArgs) {
     url.searchParams.set('page', page)
 
     const res = await fetch(
-        `/apis/web/v1/listens?${url.searchParams.toString()}`
+        apiPath(`/apis/web/v1/listens?${url.searchParams.toString()}`)
     );
     if (!res.ok) {
         throw new Response("Failed to load top tracks", { status: 500 });

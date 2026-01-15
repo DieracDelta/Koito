@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getAlbum, type Artist } from "api/api";
+import { apiPath, getAlbum, type Artist } from "api/api";
 import { useEffect, useState } from "react";
 
 interface Props {
@@ -21,7 +21,7 @@ export default function SetPrimaryArtist({ id, type }: Props) {
     ],
     queryFn: () => {
       return fetch(
-        "/apis/web/v1/artists?" + type.toLowerCase() + "_id=" + id
+        apiPath("/apis/web/v1/artists?" + type.toLowerCase() + "_id=" + id)
       ).then((r) => r.json()) as Promise<Artist[]>;
     },
   });
@@ -48,7 +48,7 @@ export default function SetPrimaryArtist({ id, type }: Props) {
     setErr("");
     setSuccess("");
     fetch(
-      `/apis/web/v1/artists/primary?artist_id=${artist}&${type.toLowerCase()}_id=${id}&is_primary=${val}`,
+      apiPath(`/apis/web/v1/artists/primary?artist_id=${artist}&${type.toLowerCase()}_id=${id}&is_primary=${val}`),
       {
         method: "POST",
         headers: {
